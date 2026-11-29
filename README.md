@@ -7,7 +7,7 @@ SahayakLLM is Team 10’s research prototype for customer support at **KharidiKa
 - **Action** handles order, refund, invoice, and support requests using eight validated tools. Record changes require confirmation for the specific action.
 - **Verifier** checks drafts against the available evidence and allows one revision.
 
-The Streamlit dashboard includes Chat, Trace viewer, Experiments, Database, and About. [Architecture](docs/ARCHITECTURE.md) · [Published QLoRA adapter](https://huggingface.co/aryan22medigeri/llm-qwen2.5-1.5b-qlora) · [Model card](docs/MODEL_CARD.md)
+The React workspace includes Chat, a live orchestration panel, Experiments, Demo records, and About. The Streamlit dashboard is also available. [Architecture](docs/ARCHITECTURE.md) · [Published QLoRA adapter](https://huggingface.co/aryan22medigeri/llm-qwen2.5-1.5b-qlora) · [Model card](docs/MODEL_CARD.md)
 
 ## Key results
 
@@ -30,6 +30,10 @@ Factual task success checks the expected answer facts and database outcome. Cite
 - **Training budget.** The 1,000-row adapter was the smallest tested budget to meet the target. It used **5.2%** of the training rows and achieved **87%** factual task success, above the **84.55%** threshold set by the full-data run’s 89%. The 10,000-row run scored highest at 92%. Each budget used one seed. [Budget results](results/data_budget.csv) · [Figure 3](figures/fig3_data_budget.png)
 
 ## Run locally
+
+Start with the [React workspace guide](docs/REACT_WORKSPACE.md) for the chat and live orchestration panel. The original Streamlit dashboard has its own commands below.
+
+### Streamlit dashboard
 
 Use Python 3.10 and run the commands from the repository root.
 
@@ -93,6 +97,7 @@ The manuscript includes the verified T4 scenario, safety, retrieval, Router, and
 | Path | Contents |
 | --- | --- |
 | `sahayak/` | Agent graph, model inference, policy retrieval, SQLite tools, and evaluation |
+| `frontend/` | React chat, live orchestration, demo records, and experiment results |
 | `policies/` | KharidiKart policy documents |
 | `benchmarks/` | Scenario, safety, and retrieval fixtures |
 | `notebooks/` | Data preparation, baselines, QLoRA training, and GPU evaluation |
