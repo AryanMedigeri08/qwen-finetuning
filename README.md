@@ -16,7 +16,7 @@ The primary interface is a **React + Vite** workspace served by **FastAPI** (`sa
 - **Experiments:** Interactive summary of retrieval metrics, matched T4 scenario evaluations, exploratory CPU runs, QLoRA language metrics, and evaluation figures (`/api/experiments`).
 - **About:** Model, adapter, and dataset overview.
 
-[React workspace guide](docs/REACT_WORKSPACE.md) · [Architecture](docs/ARCHITECTURE.md) · [Published QLoRA adapter](https://huggingface.co/aryan22medigeri/llm-qwen2.5-1.5b-qlora) · [Model card](docs/MODEL_CARD.md)
+[React workspace guide](docs/REACT_WORKSPACE.md) · [Google Cloud deployment](docs/GOOGLE_CLOUD.md) · [Architecture](docs/ARCHITECTURE.md) · [Published QLoRA adapter](https://huggingface.co/aryan22medigeri/llm-qwen2.5-1.5b-qlora) · [Model card](docs/MODEL_CARD.md)
 
 ## Key results
 
