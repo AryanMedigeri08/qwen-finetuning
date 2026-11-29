@@ -10,3 +10,5 @@ __pycache__/
 *.pt
 /data/splits/*.jsonl
 /results/runs/
+/frontend/node_modules/
+/frontend/dist/

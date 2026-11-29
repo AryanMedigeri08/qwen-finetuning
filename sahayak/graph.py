@@ -6,6 +6,7 @@ from langgraph.graph import END, START, StateGraph
 
 from .model import CATEGORIES, Route
 from .tools import MUTATIONS, ORDER_PATTERN, REFUND_PATTERN
+from .trace import stage
 
 AFFIRM = re.compile(r"(?:yes(?: please|,? go ahead)?|confirm(?: it)?|go ahead|proceed)[.!]?", re.I)
 DECLINE = re.compile(r"(?:no(?: thanks)?|stop|never mind|do not proceed|don't proceed)[.!]?", re.I)
@@ -144,15 +145,21 @@ class Assistant:
 
         def run(state):
             start = perf_counter()
-            if state["steps"] >= 5 and name != "escalate":
-                update = self.escalate(state) | {"branch": "end", "answer": "", "verdict": "PASS"}
-                update["answer"] = update["draft"]
-                name_recorded = "escalate"
-            else:
-                update = node(state)
-                name_recorded = name
-            if update.get("draft") and "answer" not in update:
-                update["answer"] = update["draft"]
+            at_limit = state["steps"] >= 5 and name != "escalate"
+            name_recorded = "escalate" if at_limit else name
+            with stage(name_recorded, f'{name_recorded}:{state["steps"]}') as output:
+                if at_limit:
+                    update = self.escalate(state) | {"branch": "end", "verdict": "PASS"}
+                    update["answer"] = update["draft"]
+                else:
+                    update = node(state)
+                if update.get("draft") and "answer" not in update:
+                    update["answer"] = update["draft"]
+                output.update({key: update[key] for key in (
+                    "intent", "branch", "confidence", "verdict", "checks", "model_intent",
+                ) if key in update})
+                if name_recorded == "router":
+                    output["category"] = update.get("category") or CATEGORIES.get(update.get("intent"))
             event = {
                 "node": name_recorded, "ms": round((perf_counter() - start) * 1000, 2),
                 "input": state["query"] if name == "router" else state.get("intent", ""),
@@ -168,11 +175,21 @@ class Assistant:
         return run
 
     def ask(self, customer, query, context=None, history=()):
-        return self.graph.invoke({
+        return self.graph.invoke(self.input_state(customer, query, context, history))
+
+    def stream(self, customer, query, context=None, history=()):
+        return self.graph.stream(
+            self.input_state(customer, query, context, history),
+            stream_mode=["custom", "values"],
+        )
+
+    @staticmethod
+    def input_state(customer, query, context, history):
+        return {
             "customer": customer, "query": query.strip()[:2000], "history": list(history)[-12:],
             "context": context or {}, "next_context": {}, "calls": [], "trace": [], "steps": 0,
             "retry": 0, "chunks": [], "executed": False,
-        })
+        }
 
     @staticmethod
     def end(answer, **updates):
@@ -207,7 +224,7 @@ class Assistant:
                 entities = dict(context["arguments"])
                 routed = Route(context["intent"], CATEGORIES[context["intent"]], 1.0)
             else:
-                routed = self.model.classify(query) if self.model else demo_route(query)
+                routed = self.inference(state, "router", "classify", query) if self.model else demo_route(query)
         if ids:
             field = "order_id" if ids[0].startswith("KK-") else "refund_id"
             entities[field] = ids[0]
@@ -239,8 +256,22 @@ class Assistant:
     def call(self, state, name, args, escalation=False):
         if len(state["calls"]) >= (3 if escalation else 2):
             return {"ok": False, "error": "TOOL_BUDGET"}, state["calls"]
-        result = self.tools.call(name, args, state["customer"])
+        parent = "escalate" if escalation and state.get("verdict") in {"ESCALATE", "REVISE"} else state["branch"]
+        if state["steps"] >= 5:
+            parent = "escalate"
+        step = state["steps"]
+        with stage("tool", f'tool:{step}:{len(state["calls"])}', parent=f"{parent}:{step}", name=name) as output:
+            result = self.tools.call(name, args, state["customer"])
+            output["ok"] = result["ok"]
+            if not output["ok"]:
+                output["code"] = result["error"]
         return result, [*state["calls"], {"name": name, "args": dict(args), "result": result}]
+
+    def inference(self, state, parent, purpose, *args):
+        step = state["steps"]
+        with stage("qwen", f"qwen:{step}", parent=f"{parent}:{step}", purpose=purpose):
+            operation = self.model.classify if purpose == "classify" else self.model.policy_draft
+            return operation(*args)
 
     def action(self, state):
         intent = state["intent"]
@@ -305,7 +336,7 @@ class Assistant:
         if not matches:
             return self.draft("Could you clarify which KharidiKart policy you mean?", calls=calls, chunks=chunks)
         approved = tuple(f'{chunk["answer"]} [{chunk["id"]}]' for chunk in matches)
-        draft = self.model.policy_draft(state["query"], approved) if self.model else approved[0]
+        draft = self.inference(state, "knowledge", "draft", state["query"], approved) if self.model else approved[0]
         return {"approved": approved, "draft": draft, "calls": calls, "chunks": chunks}
 
     def verifier(self, state):

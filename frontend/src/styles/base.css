@@ -1,0 +1,62 @@
+:root {
+  font-family: "Segoe UI", Aptos, system-ui, sans-serif;
+  color: #172c26;
+  background: #f4f8f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #172c26;
+  --muted: #536861;
+  --subtle: #647972;
+  --line: #dce8e2;
+  --green: #246b53;
+  --green-strong: #1e5b47;
+  --white: #fff;
+  --mint: #dff0e7;
+  --shadow: 0 12px 36px #1d453615;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 300px; }
+button, select, textarea { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button:disabled, select:disabled { cursor: default; }
+button { border: 0; }
+a { color: var(--green-strong); }
+svg { flex-shrink: 0; vertical-align: middle; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+:focus-visible { outline: 3px solid #2b8064; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon-button, .quiet-button, .solid-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.icon-button { width: 38px; background: transparent; color: var(--muted); }
+.quiet-button { padding: 0.42rem 0.75rem; background: var(--white); border: 1px solid var(--line); }
+.icon-button:not(:disabled):hover, .quiet-button:not(:disabled):hover { background: #ecf5f0; color: var(--green-strong); }
+.solid-button { padding: 0.45rem 0.85rem; background: var(--green); color: var(--white); }
+.solid-button:not(:disabled):hover { background: var(--green-strong); }
+.quiet-button:disabled { opacity: .55; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+.pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .42; } }
