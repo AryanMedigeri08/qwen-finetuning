@@ -1,0 +1,58 @@
+@media (max-width: 960px) {
+  .topbar { grid-template-columns: 1fr auto; gap: .45rem; padding: .55rem .9rem; }
+  .workspace-nav { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .workspace-controls { grid-column: 2; grid-row: 1; }
+  .chat-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .chat-main { grid-row: 2; }
+  .trace-shell.open { width: 100%; max-height: min(38dvh, 375px); border-right: 0; border-bottom: 1px solid var(--line); }
+  .trace-panel { max-height: inherit; }
+  .trace-map { max-width: 540px; margin-inline: auto; width: calc(100% - 2rem); }
+  .trace-header, .trace-session, .trace-footer { padding-inline: 1rem; }
+  .trace-header { padding-block: .52rem .33rem; }
+  .trace-session { padding-bottom: .43rem; }
+  .trace-footer { padding-block: .42rem; }
+  .welcome { padding-top: clamp(1.1rem, 4vh, 2.2rem); }
+}
+
+@media (max-width: 580px) {
+  .topbar { padding-inline: .7rem; }
+  .brand-icon { width: 37px; height: 37px; border-radius: 11px; }
+  .brand { gap: .42rem; }
+  .brand-name { font-size: .92rem; }
+  .brand-name small { font-size: .67rem; }
+  .workspace-controls { gap: .35rem; }
+  .account-select { padding: .13rem .23rem; }
+  .account-icon { display: none; }
+  .account-select select { max-width: 100px; font-size: .73rem; }
+  .mode-chip { font-size: .67rem; padding: .35rem .45rem; }
+  .workspace-nav { justify-self: stretch; justify-content: center; gap: .2rem; }
+  .workspace-nav button { padding: .33rem .44rem; font-size: .77rem; gap: .25rem; }
+  .workspace-nav svg { width: 14px; height: 14px; }
+  .chat-toolbar { min-height: 49px; padding-inline: .7rem; }
+  .welcome-hero { min-height: 188px; padding: 1.12rem; border-radius: 18px; }
+  .hero-content h1 { max-width: 15ch; font-size: clamp(2rem, 9vw, 3rem); }
+  .hero-content p { max-width: 24ch; font-size: .92rem; }
+  .hero-geometry { right: -118px; transform: translateY(-50%) scale(.84); opacity: .53; }
+  .prompt-section { margin-top: .95rem; }
+  .prompt-grid { gap: .39rem; }
+  .prompt-card { padding: .54rem .47rem; min-height: 91px; gap: .24rem; border-radius: 10px; }
+  .prompt-icon { width: 29px; height: 29px; border-radius: 7px; }
+  .prompt-icon svg { width: 16px; height: 16px; }
+  .prompt-card strong { font-size: .76rem; }
+  .prompt-detail { font-size: .68rem; }
+  .composer-area { padding: .45rem 0 .6rem; }
+  .composer { padding: .35rem .42rem .35rem .55rem; gap: .42rem; }
+  .composer-icon { width: 16px; }
+  .send-button { width: 37px; height: 37px; }
+  .composer-footnote { padding-top: .45rem; font-size: .67rem; }
+  .composer-footnote span:nth-child(2) { display: none; }
+}
+
+@media (max-width: 340px) {
+  .workspace-controls .mode-chip { display: none; }
+  .workspace-nav button { padding-inline: .37rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
