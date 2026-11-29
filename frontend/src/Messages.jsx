@@ -21,7 +21,9 @@ export function Messages({ conversation, onTrace }) {
             <h2>{assistant ? 'Sahayak Assistant' : 'You'}</h2>
             <div className="message-bubble">{text}</div>
             <Sources citations={citations} />
-            {assistant && <button type="button" className="message-trace" onClick={() => onTrace(id)}><Activity size={14} /> View trace</button>}
+            {assistant && <button type="button" className="message-trace" disabled={active} onClick={() => onTrace(id)}>
+              <Activity size={14} aria-hidden="true" /> View trace
+            </button>}
           </div>
         </article>
       })}

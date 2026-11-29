@@ -135,7 +135,8 @@
 }
 .message.user .message-bubble { background: #e5f1e9; border-color: #d5e7da; border-radius: 14px 4px 14px 14px; }
 .message-trace { display: inline-flex; gap: .35rem; align-items: center; background: transparent; color: var(--green-strong); padding: .35rem 0; margin-top: .3rem; font-size: .8rem; font-weight: 680; }
-.message-trace:hover { text-decoration: underline; }
+.message-trace:not(:disabled):hover { text-decoration: underline; }
+.message-trace:disabled { opacity: .55; }
 .sources { display: grid; gap: .4rem; margin-top: .55rem; }
 .citation { border: 1px solid var(--line); border-radius: 9px; padding: .55rem .65rem; background: #fff; font-size: .83rem; }
 .citation summary { display: flex; gap: .45rem; align-items: center; color: var(--green-strong); cursor: pointer; font-weight: 650; }

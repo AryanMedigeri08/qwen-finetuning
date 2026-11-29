@@ -40,7 +40,7 @@ export function App() {
       <Chat key={chatEpoch} open={traceOpen} onOpen={() => setTraceOpen(!traceOpen)} ready={!!account}
         connectionError={error && <>{error} <button type="button" className="quiet-button" onClick={retry}>Reconnect</button></>}
         conversation={{ ...conversation, reset, send }} customer={account}
-        onTrace={(id) => { setTraceOpen(true); setSelectedTrace(conversation.active ? null : id) }} />
+        onTrace={(id) => { setTraceOpen(true); setSelectedTrace(id) }} />
     </div>
     {page === 'records' && <Records customer={account} />}
     {page === 'experiments' && <Experiments />}
